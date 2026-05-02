@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradian - Track, Analyze, Improve</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">G</span>
+                <span class="logo-text">Gradian</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" id="nav-profile" class="nav-link hidden">Profile</a>
+                <a href="#" id="nav-logout" class="nav-link hidden">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Screen 1: Welcome -->
+        <div id="screen-welcome" class="screen active">
+            <div class="welcome-section">
+                <div class="welcome-icon">📊</div>
+                <h1>Gradian</h1>
+                <p class="tagline">Track. Analyze. Improve.</p>
+                <p class="subtitle">Your personal academic coach for smarter learning</p>
+                <button class="btn btn-primary" onclick="goToLogin()">Get Started</button>
+            </div>
+        </div>
+
+        <!-- Screen 2: Gmail Login -->
+        <div id="screen-login" class="screen">
+            <div class="auth-section">
+                <h2>Welcome back!</h2>
+                <p class="auth-subtitle">Login to your Gradian account</p>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email-input" placeholder="your.email@gmail.com">
+                </div>
+                <button class="btn btn-primary btn-google" onclick="simulateGmailLogin()">
+                    <span class="google-icon">G</span> Continue with Google
+                </button>
+                <p class="auth-note">We'll never share your email with anyone else.</p>
+            </div>
+        </div>
+
+        <!-- Screen 3: OTP Verification -->
+        <div id="screen-otp" class="screen">
+            <div class="auth-section">
+                <h2>Enter OTP</h2>
+                <p class="auth-subtitle">We sent a code to <span id="otp-email"></span></p>
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-1">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-2">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-3">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-4">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-5">
+                    <input type="text" maxlength="1" class="otp-input" id="otp-6">
+                </div>
+                <p class="otp-timer">Resend OTP in <span id="timer">60</span>s</p>
+                <button class="btn btn-primary" onclick="verifyOTP()">Verify</button>
+            </div>
+        </div>
+
+        <!-- Screen 4: Select Class -->
+        <div id="screen-class" class="screen">
+            <div class="setup-section">
+                <h2>Select Your Class</h2>
+                <p class="setup-subtitle">Which class are you in?</p>
+                <div class="class-grid">
+                    <div class="class-card" onclick="selectClass('11')">
+                        <div class="class-number">11</div>
+                    </div>
+                    <div class="class-card" onclick="selectClass('12')">
+                        <div class="class-number">12</div>
+                    </div>
+                </div>
+                <p class="info-note">✓ Auto-saved for next time</p>
+                <button class="btn btn-primary" id="class-continue-btn" onclick="continueFromClass()" disabled>Continue</button>
+            </div>
+        </div>
+
+        <!-- Screen 5: Test Type (Optional) -->
+        <div id="screen-testtype" class="screen">
+            <div class="setup-section">
+                <h2>Test Type</h2>
+                <p class="setup-subtitle">Select test type (optional)</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="testtype" value="major">
+                        <span class="radio-label">Major Test</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="testtype" value="minor">
+                        <span class="radio-label">Minor Test</span>
+                    </label>
+                </div>
+                <button class="btn btn-secondary" onclick="skipTestType()">Skip</button>
+                <button class="btn btn-primary" onclick="continueFromTestType()">Continue</button>
+            </div>
+        </div>
+
+        <!-- Screen 6: Add Test Details -->
+        <div id="screen-testdetails" class="screen">
+            <div class="form-section">
+                <h2>Test Details</h2>
+                <div class="form-group">
+                    <label>Test Date</label>
+                    <input type="date" id="test-date">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Total Marks</label>
+                        <input type="number" id="total-marks" placeholder="300">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Marks</label>
+                        <input type="number" id="your-marks" placeholder="234">
+                    </div>
+                </div>
+                <div class="score-preview">
+                    <div class="score-item">
+                        <span>Score:</span>
+                        <span id="score-percentage">--%</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="continueFromTestDetails()">Continue</button>
+            </div>
+        </div>
+
+        <!-- Screen 7: Upload PDFs -->
+        <div id="screen-upload" class="screen">
+            <div class="form-section">
+                <h2>Upload PDF Files</h2>
+                <p class="form-subtitle">Upload Question Paper and Answer Key</p>
+                
+                <div class="upload-group">
+                    <label class="upload-box" id="qp-upload-box">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">Upload Question Paper</div>
+                        <div class="upload-hint">PDF format</div>
+                        <input type="file" accept=".pdf" id="qp-file" onchange="handleFileUpload('qp')">
+                    </label>
+                    <div class="file-preview" id="qp-preview" style="display: none;">
+                        <span id="qp-filename"></span>
+                        <span class="file-remove" onclick="removeFile('qp')">✕</span>
+                    </div>
+                </div>
+
+                <div class="upload-group">
+                    <label class="upload-box" id="ak-upload-box">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">Upload Answer Key</div>
+                        <div class="upload-hint">PDF format</div>
+                        <input type="file" accept=".pdf" id="ak-file" onchange="handleFileUpload('ak')">
+                    </label>
+                    <div class="file-preview" id="ak-preview" style="display: none;">
+                        <span id="ak-filename"></span>
+                        <span class="file-remove" onclick="removeFile('ak')">✕</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="skipUpload()">Skip for Now</button>
+                <button class="btn btn-primary" onclick="continueFromUpload()" id="upload-continue">Continue</button>
+            </div>
+        </div>
+
+        <!-- Screen 8: Select Subjects -->
+        <div id="screen-subjects" class="screen">
+            <div class="form-section">
+                <h2>Select Subjects</h2>
+                <p class="form-subtitle">Which subjects did you attempt?</p>
+                <div class="checkbox-group">
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="subjects" value="physics">
+                        <span class="checkbox-label">Physics</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="subjects" value="chemistry">
+                        <span class="checkbox-label">Chemistry</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="subjects" value="maths">
+                        <span class="checkbox-label">Maths</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="subjects" value="biology">
+                        <span class="checkbox-label">Biology</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="subjects" value="reasoning">
+                        <span class="checkbox-label">Reasoning</span>
+                    </label>
+                </div>
+                <button class="btn btn-primary" onclick="continueFromSubjects()">Continue</button>
+            </div>
+        </div>
+
+        <!-- Screen 9: Questions Review & Marking -->
+        <div id="screen-questions" class="screen">
+            <div class="form-section">
+                <h2>Questions Review & Marking</h2>
+                <p class="form-subtitle">Mark each question as Correct, Incorrect, or Unattempted</p>
+                
+                <div id="questions-list"></div>
+                
+                <button class="btn btn-primary" onclick="continueFromQuestions()">View Analysis</button>
+            </div>
+        </div>
+
+        <!-- Screen 10: Analysis Results -->
+        <div id="screen-analysis" class="screen">
+            <div class="analysis-section">
+                <h2>📊 Your Test Analysis</h2>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <div class="card-title">Overall Score</div>
+                        <div class="score-circle">
+                            <span id="overall-score">0%</span>
+                        </div>
+                        <div class="card-subtitle">
+                            <span id="marks-scored">0</span> / <span id="total-marks-display">0</span>
+                        </div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <div class="card-title">Subject-wise Accuracy</div>
+                        <div id="subject-accuracy" class="subject-list"></div>
+                    </div>
+                </div>
+
+                <div id="advanced-analysis" style="display: none;">
+                    <div class="analysis-card full-width">
+                        <div class="card-title">🎯 AI Feedback (Computer Opinion)</div>
+                        <div id="ai-feedback" class="ai-message"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="startNewTest()">Add Another Test</button>
+                    <button class="btn btn-primary" onclick="viewDashboard()">View Dashboard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 11: Dashboard -->
+        <div id="screen-dashboard" class="screen">
+            <div class="dashboard-section">
+                <div class="dashboard-header">
+                    <h2>📈 Your Dashboard</h2>
+                    <div class="user-info" id="user-info"></div>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-tests">0</div>
+                        <div class="stat-label">Total Tests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avg-score">0%</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                </div>
+
+                <div class="tests-list-section">
+                    <h3>Recent Tests</h3>
+                    <div id="tests-history" class="tests-list"></div>
+                </div>
+
+                <button class="btn btn-primary" onclick="startNewTest()">Add New Test</button>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

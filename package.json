@@ -1,0 +1,28 @@
+{
+  "name": "gradian",
+  "version": "1.0.0",
+  "description": "Gradian - Smart marks analysis and learning intelligence app for students",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html",
+    "deploy": "git push origin main"
+  },
+  "keywords": [
+    "education",
+    "marks-analysis",
+    "student-app",
+    "learning",
+    "test-analysis",
+    "academic-performance"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/gradian.git"
+  },
+  "homepage": "https://yourusername.github.io/gradian/",
+  "bugs": {
+    "url": "https://github.com/yourusername/gradian/issues"
+  }
+}
